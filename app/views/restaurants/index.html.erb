@@ -1,0 +1,10 @@
+<div class="d-flex justify-content-between">
+    <h1>Restaurants</h1>
+    <%= link_to 'New Restaurant', new_restaurant_path %>
+</div>
+<hr>
+<ul>
+    <% @restaurants.each do |restaurant| %>
+        <li><%= link_to restaurant.name, restaurant_path(restaurant) %></li>
+    <% end %>
+</ul>
