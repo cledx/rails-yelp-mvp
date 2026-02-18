@@ -5,8 +5,8 @@ Restaurant.destroy_all
 # 2. Create the instances 🏗️
 puts "Creating restaurants..."
 
-categories = ["chinese", "italian", "japanese", "french", "belgian"]
-reviews = [
+CATEGORIES = ["chinese", "italian", "japanese", "french", "belgian"]
+REVIEWS = [
   "The food was absolutely delicious and the service was wonderful.",
   "Everything arrived cold and the staff seemed annoyed to help us.",
   "Great portions and great flavours made this a fantastic meal.",
@@ -33,7 +33,7 @@ reviews = [
   "Poor service ruined what could have been a good dinner.",
   "Absolutely loved everything we ordered."
 ]
-ratings = [
+RATINGS = [
   5,  # delicious and wonderful
   1,  # cold food and rude staff
   5,  # fantastic meal
@@ -63,22 +63,30 @@ ratings = [
 
 
 10.times do
-  new_restaurant = Restaurant.create!(
+  new_restaurant = Restaurant.new(
     name: Faker::Restaurant.name,
     address: Faker::Address.full_address,
     phone_number: Faker::PhoneNumber.cell_phone,
-    category: categories.sample
+    category: CATEGORIES.sample
   )
-  puts "Restaurant: #{new_restaurant}"
+  new_restaurant.save!
+  puts "Restaurant: #{new_restaurant.name}"
+  puts "Category: #{new_restaurant.category}"
+  puts "Phone Number: #{new_restaurant.phone_number}"
+  puts "Address: #{new_restaurant.address}"
   puts "-----------------------------------------------------------"
   5.times do
     i = rand(25)
-    new_review = Review.create!(
-      content: review[i]
-      rating: rating[i]
+    new_review = Review.new(
+      content: REVIEWS[i],
+      rating: RATINGS[i],
       restaurant_id: new_restaurant[:id]
     )
-    puts "New Review: #{new_review}"
+    new_review.save!
+    puts "New Review:"
+    puts "#{new_review.content}"
+    puts "Rating: #{new_review.rating}"
+    puts "Restaurant ID: #{new_review[:restaurant_id]}"
     puts '**************************************************************'
   end
 end
