@@ -5,7 +5,8 @@ class RestaurantsController < ApplicationController
     @restaurants = Restaurant.all
   end
 
-  def create
+  def show
+    @reviews = @restaurant.reviews.all
   end
 
   def new
@@ -16,9 +17,6 @@ class RestaurantsController < ApplicationController
     @restaurant = Restaurant.new(restaurant_params)
     @restaurant.save
     redirect_to restaurant_path(@restaurant)
-  end
-
-  def edit
   end
 
   def update
